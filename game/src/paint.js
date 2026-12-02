@@ -7,7 +7,7 @@
 import {
   BOTTOM_BAR, CROP_IDS, CROPS, DAY_SECONDS, DAYS_PER_SEASON, FIELD, FONT,
   GARDEN, LAYOUT, ORDERS_PANEL, PALETTE, SEASONS, SHOP, SHOP_PANEL, SIDEBAR,
-  STAGES, TOOLS,
+  SPRINKLER, STAGES, TOOLS,
 } from './settings.js';
 import { isDamp, plotRect, plotValue, stageOf } from './garden.js';
 
@@ -615,6 +615,23 @@ export function createPainter(canvas) {
     roundPath(ctx, rect.x + 1, rect.y + 1, rect.w - 2, rect.h - 2, 9);
     ctx.stroke();
     const held = state.selected;
+    // With a sprinkler in hand, outline the beds it would water.
+    if (held.kind === 'sprinkler') {
+      const col = index % GARDEN.cols;
+      const row = Math.floor(index / GARDEN.cols);
+      ctx.strokeStyle = 'rgba(41,182,246,0.8)';
+      ctx.lineWidth = 2;
+      for (let dc = -SPRINKLER.range; dc <= SPRINKLER.range; dc += 1) {
+        for (let dr = -SPRINKLER.range; dr <= SPRINKLER.range; dr += 1) {
+          const nc = col + dc;
+          const nr = row + dr;
+          if (nc < 0 || nc >= GARDEN.cols || nr < 0 || nr >= GARDEN.rows) continue;
+          const near = plotRect(nr * GARDEN.cols + nc);
+          roundPath(ctx, near.x + 3, near.y + 3, near.w - 6, near.h - 6, 8);
+          ctx.stroke();
+        }
+      }
+    }
     if (held.kind === 'seed') {
       // Seeds fall as a little cluster under the cursor.
       if (ui.mouse && ui.mouse.inside) {
