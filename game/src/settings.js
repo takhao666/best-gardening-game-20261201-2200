@@ -54,11 +54,15 @@ export const PEST = { firstAfter: 14, intervalMin: 16, intervalMax: 30, nibbleSe
 /** The market board: how many orders stand at once, and the bonus over plain selling. */
 export const ORDERS = { slots: 3, bonus: 1.5, qtyMin: 3, qtyMax: 6 };
 
-/** The garden shop: compost hurries one crop along, a scarecrow keeps snails away. */
+/** The garden shop: compost hurries one crop along, a scarecrow keeps snails away, a sprinkler waters its neighbours. */
 export const SHOP = {
   compost: { name: 'Compost', icon: '🌱', cost: 6, boost: 0.45, key: 'C' },
   scarecrow: { name: 'Scarecrow', icon: '🎃', cost: 45, pestSlow: 2.2, key: 'V' },
+  sprinkler: { name: 'Sprinkler', icon: '💦', cost: 25, key: 'B' },
 };
+
+/** Sprinklers: how often one waters, how much it gives, and how far it reaches. */
+export const SPRINKLER = { pulseSeconds: 2.5, water: 30, range: 1 };
 
 /** Tools the player can hold. */
 export const TOOLS = {
@@ -80,7 +84,7 @@ export const LAYOUT = {
   seedsPanelH: 318, seedsRowH: 44, seedsListY: 46,
   toolsPanelY: 408, toolsPanelH: 178, toolsRowH: 44, toolsListY: 46,
   ordersPanelH: 310, orderRowH: 88, ordersListY: 46,
-  shopPanelH: 180, shopRowH: 56, shopListY: 46,
+  shopPanelH: 204, shopRowH: 46, shopListY: 46,
   sellBtn: { x: 400, y: 640, w: 150, h: 44 },
   endDayBtn: { x: 570, y: 640, w: 130, h: 44 },
   muteZone: { x: 1120, y: 0, w: 160, h: 64 },

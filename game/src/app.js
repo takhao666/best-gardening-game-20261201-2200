@@ -200,8 +200,8 @@ function runGame() {
       }
       return;
     }
-    // Garden shop: compost arms the compost tool, scarecrow buys once.
-    if (point.x >= SHOP_PANEL.x && point.x < SHOP_PANEL.x + SHOP_PANEL.w && point.y >= SHOP_PANEL.y + LAYOUT.shopListY && point.y < SHOP_PANEL.y + LAYOUT.shopListY + 2 * LAYOUT.shopRowH) {
+    // Garden shop: compost arms the compost tool, the sprinkler arms the sprinkler tool, scarecrow buys once.
+    if (point.x >= SHOP_PANEL.x && point.x < SHOP_PANEL.x + SHOP_PANEL.w && point.y >= SHOP_PANEL.y + LAYOUT.shopListY && point.y < SHOP_PANEL.y + LAYOUT.shopListY + 3 * LAYOUT.shopRowH) {
       const row = Math.floor((point.y - SHOP_PANEL.y - LAYOUT.shopListY) / LAYOUT.shopRowH);
       if (row === 0) {
         garden.state.selected = { kind: 'compost' };
@@ -213,6 +213,9 @@ function runGame() {
           sounds.error();
           garden.toast(result);
         }
+      } else if (row === 2) {
+        garden.state.selected = { kind: 'sprinkler' };
+        sounds.pop();
       }
       return;
     }
@@ -295,6 +298,7 @@ function runGame() {
       else if (code === 'KeyE') garden.state.selected = { kind: 'harvest' };
       else if (code === 'KeyX') garden.state.selected = { kind: 'shovel' };
       else if (code === 'KeyC') garden.state.selected = { kind: 'compost' };
+      else if (code === 'KeyB') garden.state.selected = { kind: 'sprinkler' };
       else if (code === 'KeyV') {
         const result = garden.buyScarecrow();
         if (result === 'ok') sounds.coin();
@@ -304,7 +308,7 @@ function runGame() {
         }
         continue;
       }
-      if (['KeyQ', 'KeyE', 'KeyX', 'KeyC'].includes(code)) sounds.pop();
+      if (['KeyQ', 'KeyE', 'KeyX', 'KeyC', 'KeyB'].includes(code)) sounds.pop();
     }
   }
 
