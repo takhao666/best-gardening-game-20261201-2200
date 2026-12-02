@@ -654,9 +654,9 @@ export function createPainter(canvas) {
           roundRectPath(ctx, rect.x + 3, rect.y + 3, rect.w - 6, rect.h - 6, 8);
           ctx.stroke();
         }
-        // Growth progress ring under a growing crop.
+        // Growth progress ring under a growing crop (fills within its stage).
         if (stage < STAGES - 1) {
-          const frac = (plot.progress * STAGES) % 1;
+          const frac = (plot.progress * (STAGES - 1)) % 1;
           ctx.strokeStyle = 'rgba(255,255,255,0.55)';
           ctx.lineWidth = 3;
           ctx.beginPath();
@@ -774,7 +774,7 @@ export function createPainter(canvas) {
       any = true;
       drawCropArt(id, 4, bx + 16, 678, 0.42, (state.basketGolden[id] || 0) > 0);
       text(`×${count}`, bx + 32, 690, 14, PALETTE.ink, 'left', '700');
-      bx += 64;
+      bx += 56; // Six crops in the basket must still clear the Sell all button.
     }
     if (!any) text('empty — harvest ripe crops', 60, 688, 13, PALETTE.muted, 'left');
     // Sell all button.

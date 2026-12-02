@@ -7,7 +7,7 @@
 // stages that scene instead of running the loop, paints it twice and sets
 // window.__shotReady for a screenshot.
 import {
-  BEST_KEY, CROP_IDS, DAY_SECONDS, GARDEN, LAYOUT, ORDERS_PANEL, SEASONS, SHOP,
+  BEST_KEY, CROP_IDS, LAYOUT, ORDERS_PANEL, SEASONS,
   SHOP_PANEL, SIDEBAR, STEP,
 } from './settings.js';
 import { createRandom } from './rng.js';

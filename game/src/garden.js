@@ -28,7 +28,11 @@ export function plotRect(index) {
 
 export function stageOf(plot) {
   if (!plot.crop) return -1;
-  return Math.min(STAGES - 1, Math.floor(plot.progress * STAGES));
+  // Stages span even quarters of growth; only a fully grown crop (progress 1)
+  // is ripe, so the last stretch of growth stays visible instead of reading
+  // as "ready" from 80% on.
+  if (plot.progress >= 1) return STAGES - 1;
+  return Math.min(STAGES - 2, Math.floor(plot.progress * (STAGES - 1)));
 }
 
 /** Is the plot's soil damp enough for its crop to grow? */
@@ -488,7 +492,8 @@ export function createGarden(random) {
           plot.pest = 0;
           plot.pestTime = 0;
           if (plot.crop) {
-            plot.progress = Math.max(0, plot.progress - 1 / STAGES);
+            // A snail eats one whole growth quarter, then wanders off.
+            plot.progress = Math.max(0, plot.progress - 1 / (STAGES - 1));
             if (plot.progress <= 0) {
               plot.crop = null;
               plot.golden = false;
